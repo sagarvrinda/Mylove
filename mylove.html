@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question for You</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+            /* This creates the faded wallpaper effect using your photo */
+            background: linear-gradient(rgba(255, 245, 248, 0.8), rgba(255, 245, 248, 0.8)), 
+                        url('https://raw.githubusercontent.com/sagarvrinda/My-date/main/us1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            margin: 50px 20px;
+            padding: 40px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+        }
+
+        h1 { color: #d63384; font-size: 1.8rem; margin-bottom: 20px; }
+        p { color: #444; font-size: 1.1rem; line-height: 1.6; }
+
+        .photo-frame {
+            width: 100%;
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        .buttons { display: flex; gap: 15px; justify-content: center; margin-top: 30px; }
+        
+        button {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4); }
+        #noBtn { background-color: #adb5bd; color: white; position: relative; }
+
+        .footer-photos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .footer-photos img { width: 100%; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="photo-frame">
+            <img src="https://raw.githubusercontent.com/sagarvrinda/My-date/main/us2.jpg" alt="Us">
+        </div>
+        
+        <h1>Will you go on a date with me?</h1>
+        <p>Every moment with you is my favorite, but I'd love to make some new memories this weekend. ❤️</p>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes!</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+        </div>
+
+        <div class="footer-photos">
+            <img src="https://raw.githubusercontent.com/sagarvrinda/My-date/main/us3.jpg" alt="Memory 1">
+            <img src="https://raw.githubusercontent.com/sagarvrinda/My-date/main/us4.jpg" alt="Memory 2">
+        </div>
+    </div>
+
+    <script>
+        function celebrate() {
+            document.querySelector('.container').innerHTML = `
+                <h1 style="color: #ff4d6d;">Yay! It's a date! ❤️</h1>
+                <div class="photo-frame">
+                    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG93bm5ueHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/26FLdmIp6wJr91JAI/giphy.gif">
+                </div>
+                <p>I can't wait to see you. I'll pick you up at 7!</p>
+            `;
+        }
+
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+    </script>
+</body>
+</html>
